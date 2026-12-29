@@ -14,7 +14,8 @@ const { entry, parent, related } = Astro.props;
 const { data } = entry;
 const gallery = entry.collection === 'news' ? entry.data.gallery
   : entry.collection === 'projects' ? entry.data.photos : [];
-const hasViewer = entry.collection === 'news' || gallery.length > 0;
+const hasViewer = entry.collection === 'news' || gallery.length > 0
+  || (entry.collection === 'projects' && entry.data.zoomPhotos);
 const groups = (await sections()).map(({entry: page, slug}) => ({
   title: page.data.title,
   items: related.filter(item => catalogs[item.collection] === slug),

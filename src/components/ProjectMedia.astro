@@ -9,12 +9,12 @@ const { charts, videos } = Astro.props.data;
   </figure>)}
 </section>}
 {videos.length > 0 && <section id="videos"><h2>Видео</h2>
-  {videos.map(video => 'driveId' in video ? <figure class="mt-6">
+  {videos.map((video, index) => 'driveId' in video ? <figure id={`video-${index + 1}`} class="mt-6">
     <iframe class="aspect-video w-full rounded-lg" loading="lazy" title={video.title}
       src={`https://drive.google.com/file/d/${video.driveId}/preview`} allowfullscreen></iframe>
     <figcaption>{video.title} · <a class="inline-block" href={`https://drive.google.com/file/d/${video.driveId}/view?usp=drive_link`}
       aria-label={`Открыть на Google Диске — ${video.title}`}>Открыть на Google Диске ↗</a></figcaption>
-  </figure> : <figure class="mt-6">
+  </figure> : <figure id={`video-${index + 1}`} class="mt-6">
     <video controls preload="metadata" src={video.src} aria-label={video.title}>
       <track kind="captions" src={video.captions} srclang="ru" label="Русский" default/>
     </video>

@@ -66,6 +66,7 @@ export const collections = {
       ...material, code: text, image,
       team,
       photos: z.array(image).default([]),
+      zoomPhotos: z.boolean().default(false),
       charts: z.array(image).default([]),
       videos: z.array(z.union([
         z.strictObject({
